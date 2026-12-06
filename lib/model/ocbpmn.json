@@ -19,7 +19,7 @@
       ],
       "properties": [
         {
-          "name": "isFO",
+          "name": "isCO",
           "type": "Boolean",
           "isAttr": true
         }

@@ -2079,7 +2079,7 @@ describe('features/popup-menu - replace menu provider', function() {
         expect(queryEntry('toggle-is-collection')).to.exist;
         expect(queryEntry('toggle-adding')).to.exist;
         expect(queryEntry('toggle-deleting')).to.exist;
-        expect(queryEntry('toggle-FO')).to.exist;
+        expect(queryEntry('toggle-CO')).to.exist;
         expect(queryEntry('replace-with-data-store-reference')).to.be.null;
         expect(queryEntry('replace-with-data-object-reference')).to.be.null;
       }));
@@ -2098,7 +2098,7 @@ describe('features/popup-menu - replace menu provider', function() {
         // then
         expect(dataObjectReference.businessObject.adding).to.be.true;
         expect(dataObjectReference.businessObject.deleting).not.to.be.true;
-        expect(dataObjectReference.businessObject.FO).not.to.be.true;
+        expect(dataObjectReference.businessObject.CO).not.to.be.true;
       }));
 
 
@@ -2112,12 +2112,12 @@ describe('features/popup-menu - replace menu provider', function() {
         // when
         triggerAction('toggle-adding');
         openPopup(dataObjectReference);
-        triggerAction('toggle-FO');
+        triggerAction('toggle-CO');
 
         // then
         expect(dataObjectReference.businessObject.adding).not.to.be.true;
         expect(dataObjectReference.businessObject.deleting).not.to.be.true;
-        expect(dataObjectReference.businessObject.FO).to.be.true;
+        expect(dataObjectReference.businessObject.CO).to.be.true;
 
         // when
         openPopup(dataObjectReference);
@@ -2126,11 +2126,11 @@ describe('features/popup-menu - replace menu provider', function() {
         // then
         expect(dataObjectReference.businessObject.adding).not.to.be.true;
         expect(dataObjectReference.businessObject.deleting).to.be.true;
-        expect(dataObjectReference.businessObject.FO).not.to.be.true;
+        expect(dataObjectReference.businessObject.CO).not.to.be.true;
       }));
 
 
-      it('should restrict FO and collection flags', inject(function(elementRegistry) {
+      it('should restrict CO and collection flags', inject(function(elementRegistry) {
 
         // given
         var dataObjectReference = elementRegistry.get('DataObjectReference_1');
@@ -2141,11 +2141,11 @@ describe('features/popup-menu - replace menu provider', function() {
         // when
         triggerAction('toggle-is-collection');
         openPopup(dataObjectReference);
-        triggerAction('toggle-FO');
+        triggerAction('toggle-CO');
 
         // then
         expect(dataObject.isCollection).not.to.be.true;
-        expect(dataObjectReference.businessObject.FO).to.be.true;
+        expect(dataObjectReference.businessObject.CO).to.be.true;
 
         // when
         openPopup(dataObjectReference);
@@ -2153,7 +2153,7 @@ describe('features/popup-menu - replace menu provider', function() {
 
         // then
         expect(dataObject.isCollection).to.be.true;
-        expect(dataObjectReference.businessObject.FO).not.to.be.true;
+        expect(dataObjectReference.businessObject.CO).not.to.be.true;
       }));
 
 
