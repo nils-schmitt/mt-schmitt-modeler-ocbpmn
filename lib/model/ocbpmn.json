@@ -40,6 +40,19 @@
           "name": "isRemoving",
           "type": "Boolean",
           "isAttr": true
+        }
+      ]
+    },
+    {
+      "name": "DataInputAssociation",
+      "extends": [
+        "bpmn:DataInputAssociation"
+      ],
+      "properties": [
+        {
+          "name": "isRemoving",
+          "type": "Boolean",
+          "isAttr": true
         },
         {
           "name": "isUnlocking",
