@@ -14,6 +14,7 @@ import {
 
 import modelingModule from 'lib/features/modeling';
 import coreModule from 'lib/core';
+import { getBpmnJS } from '../../../helper';
 
 
 describe('features/modeling/rules - BpmnRules', function() {

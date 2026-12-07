@@ -389,47 +389,36 @@ describe('Viewer', function() {
   });
 
 
-  describe('drill down', function() {
+  describe('subprocess navigation', function() {
 
-    function verifyDrilldown(xml) {
+    function verifyNoDrilldown(xml) {
 
       return createViewer(container, Viewer, xml).then(function() {
         var drilldown = domQuery('.bjs-drilldown', container);
-        var breadcrumbs = domQuery('.bjs-breadcrumbs', container);
-        var djsContainer = domQuery('.djs-container', container);
 
-        // assume
-        expect(drilldown).to.exist;
-        expect(breadcrumbs).to.exist;
-        expect(djsContainer.classList.contains('bjs-breadcrumbs-shown')).to.be.false;
-
-        // when
-        drilldown.click();
-
-        // then
-        expect(djsContainer.classList.contains('bjs-breadcrumbs-shown')).to.be.true;
+        expect(drilldown).not.to.exist;
       });
 
     }
 
-    it('should allow drill down into collapsed sub-process', function() {
+    it('should not show drilldown for collapsed sub-process', function() {
       var xml = require('../fixtures/bpmn/collapsed-sub-process.bpmn');
 
-      return verifyDrilldown(xml);
+      return verifyNoDrilldown(xml);
     });
 
 
-    it('should allow drill down into legacy collapsed sub-process', function() {
+    it('should not show drilldown for legacy collapsed sub-process', function() {
       var xml = require('../fixtures/bpmn/collapsed-sub-process-legacy.bpmn');
 
-      return verifyDrilldown(xml);
+      return verifyNoDrilldown(xml);
     });
 
 
-    it('should allow drill down into multi-di collapsed sub-process', function() {
+    it('should not show drilldown for multi-di collapsed sub-process', function() {
       var xml = require('../fixtures/bpmn/multiple-nested-processes.bpmn');
 
-      return verifyDrilldown(xml);
+      return verifyNoDrilldown(xml);
     });
 
   });

@@ -906,7 +906,7 @@ describe('features/popup-menu - replace menu provider', function() {
     }));
 
 
-    it('should retain the loop characteristics for call activites',
+    it('should not offer call activities',
       inject(function(elementRegistry) {
 
         // given
@@ -914,19 +914,12 @@ describe('features/popup-menu - replace menu provider', function() {
 
         openPopup(task);
 
-        // when
-        // replacing the task with a call activity
-        var callActivity = triggerAction('replace-with-call-activity');
-
-        // then
-        expect(callActivity.businessObject.loopCharacteristics).to.exist;
-        expect(callActivity.businessObject.loopCharacteristics.isSequential).to.be.true;
-        expect(is(callActivity.businessObject.loopCharacteristics, 'bpmn:MultiInstanceLoopCharacteristics')).to.be.true;
+        expect(queryEntry('replace-with-call-activity')).to.be.null;
       })
     );
 
 
-    it('should retain expanded status for sub processes',
+    it('should retain expanded status when replacing with an ad-hoc sub-process',
       inject(function(elementRegistry) {
 
         // given
@@ -935,16 +928,16 @@ describe('features/popup-menu - replace menu provider', function() {
         openPopup(subProcess);
 
         // when
-        // replacing the expanded sub process with a transaction
-        var transaction = triggerAction('replace-with-transaction');
+        // replacing the expanded sub-process with an ad-hoc sub-process
+        var adHocSubProcess = triggerAction('replace-with-ad-hoc-subprocess');
 
         // then
-        expect(isExpanded(transaction)).to.equal(isExpanded(subProcess));
+        expect(isExpanded(adHocSubProcess)).to.equal(isExpanded(subProcess));
       })
     );
 
 
-    it('should replace sub processes -> event sub process',
+    it('should not offer event sub-processes for regular sub-processes',
       inject(function(elementRegistry) {
 
         // given
@@ -952,12 +945,7 @@ describe('features/popup-menu - replace menu provider', function() {
 
         openPopup(subProcess);
 
-        // when
-        // replacing the expanded sub process with a eventSubProcess
-        var eventSubProcess = triggerAction('replace-with-event-subprocess');
-
-        // then
-        expect(eventSubProcess.businessObject.triggeredByEvent).to.be.true;
+        expect(queryEntry('replace-with-event-subprocess')).to.be.null;
       })
     );
 
@@ -1203,7 +1191,7 @@ describe('features/popup-menu - replace menu provider', function() {
           // then
           expect(queryEntry('replace-with-none-intermediate-throw')).to.be.null;
 
-          expect(queryBodyEntries()).to.have.length(12);
+          expect(queryBodyEntries()).to.have.length(8);
         })
       );
 
@@ -1220,7 +1208,7 @@ describe('features/popup-menu - replace menu provider', function() {
           // then
           expect(queryEntry('replace-with-none-end')).to.be.null;
 
-          expect(queryBodyEntries()).to.have.length(8);
+          expect(queryBodyEntries()).to.have.length(5);
         })
       );
 
@@ -1363,7 +1351,7 @@ describe('features/popup-menu - replace menu provider', function() {
             openPopup(endEvent);
 
             // then
-            expect(queryBodyEntries()).to.have.length(11);
+            expect(queryBodyEntries()).to.have.length(8);
 
             expect(queryEntry('replace-with-cancel-end')).to.exist;
           })
@@ -1380,7 +1368,7 @@ describe('features/popup-menu - replace menu provider', function() {
             openPopup(endEvent);
 
             // then
-            expect(queryBodyEntries()).to.have.length(9);
+            expect(queryBodyEntries()).to.have.length(6);
             expect(queryEntry('replace-with-cancel-end')).to.be.null;
           })
         );
@@ -1396,7 +1384,7 @@ describe('features/popup-menu - replace menu provider', function() {
             openPopup(endEvent);
 
             // then
-            expect(queryBodyEntries()).to.have.length(8);
+            expect(queryBodyEntries()).to.have.length(5);
 
             expect(queryEntry('replace-with-cancel-end')).to.be.null;
           })
@@ -1417,9 +1405,9 @@ describe('features/popup-menu - replace menu provider', function() {
             openPopup(boundaryEvent);
 
             // then
-            expect(queryBodyEntries()).to.have.length(13);
+            expect(queryBodyEntries()).to.have.length(9);
 
-            expect(queryEntry('replace-with-cancel-boundary')).to.exist;
+            expect(queryEntry('replace-with-cancel-boundary')).to.be.null;
           })
         );
 
@@ -1434,7 +1422,7 @@ describe('features/popup-menu - replace menu provider', function() {
             openPopup(boundaryEvent);
 
             // then
-            expect(queryBodyEntries()).to.have.length(12);
+            expect(queryBodyEntries()).to.have.length(9);
 
             expect(queryEntry('replace-with-cancel-boundary')).to.be.null;
           })
@@ -1451,7 +1439,7 @@ describe('features/popup-menu - replace menu provider', function() {
             openPopup(boundaryEvent);
 
             // then
-            expect(queryBodyEntries()).to.have.length(12);
+            expect(queryBodyEntries()).to.have.length(9);
 
             expect(queryEntry('replace-with-cancel-boundary')).to.be.null;
           })
@@ -1478,7 +1466,7 @@ describe('features/popup-menu - replace menu provider', function() {
           // then
           expect(queryEntry('replace-with-conditional-intermediate-catch')).to.be.null;
           expect(queryEntry('replace-with-cancel-boundary')).to.be.null;
-          expect(queryBodyEntries()).to.have.length(11);
+          expect(queryBodyEntries()).to.have.length(8);
         })
       );
 
@@ -1495,7 +1483,7 @@ describe('features/popup-menu - replace menu provider', function() {
           // then
           expect(queryEntry('replace-with-non-interrupting-message-intermediate-catch')).to.be.null;
           expect(queryEntry('replace-with-cancel-boundary')).to.be.null;
-          expect(queryBodyEntries()).to.have.length(11);
+          expect(queryBodyEntries()).to.have.length(8);
         })
       );
 
@@ -1510,7 +1498,7 @@ describe('features/popup-menu - replace menu provider', function() {
           openPopup(boundaryEvent, 40);
 
           // then
-          expect(queryEntry('replace-with-compensation-boundary')).to.exist;
+          expect(queryEntry('replace-with-compensation-boundary')).to.be.null;
         })
       );
 
@@ -1705,7 +1693,7 @@ describe('features/popup-menu - replace menu provider', function() {
       beforeEach(bootstrapModeler(diagramXML, { modules: testModules }));
 
 
-      it('options should include subProcesses and callActivity', inject(function(elementRegistry) {
+      it('should not offer call activities', inject(function(elementRegistry) {
 
         // given
         var taskElement = elementRegistry.get('Task_1');
@@ -1717,7 +1705,7 @@ describe('features/popup-menu - replace menu provider', function() {
             subProcessEntry = queryEntry('replace-with-collapsed-subprocess');
 
         // then
-        expect(callActivityEntry).to.exist;
+        expect(callActivityEntry).to.be.null;
         expect(subProcessEntry).to.exist;
       }));
 
@@ -1811,7 +1799,7 @@ describe('features/popup-menu - replace menu provider', function() {
         }));
 
 
-        it('options include collapsed subprocess', inject(function(elementRegistry) {
+        it('options do not include collapsed ad hoc subprocess', inject(function(elementRegistry) {
 
           // given
           var collapsedSubProcess = elementRegistry.get('AdhocSubProcess_1');
@@ -1822,7 +1810,7 @@ describe('features/popup-menu - replace menu provider', function() {
           var entry = queryEntry('replace-with-collapsed-ad-hoc-subprocess');
 
           // then
-          expect(entry).to.exist;
+          expect(entry).not.to.exist;
         }));
 
 
@@ -1883,7 +1871,7 @@ describe('features/popup-menu - replace menu provider', function() {
         }));
 
 
-        it('options include collapsed ad hoc subprocess', inject(function(elementRegistry) {
+        it('options do not include collapsed ad hoc subprocess', inject(function(elementRegistry) {
 
           // given
           var collapsedSubProcess = elementRegistry.get('Task_1');
@@ -1894,7 +1882,7 @@ describe('features/popup-menu - replace menu provider', function() {
           var entry = queryEntry('replace-with-collapsed-ad-hoc-subprocess');
 
           // then
-          expect(entry).to.exist;
+          expect(entry).not.to.exist;
         }));
 
 
@@ -2059,10 +2047,10 @@ describe('features/popup-menu - replace menu provider', function() {
         triggerAction('toggle-adding');
 
         // then
-        expect(association.businessObject.adding).to.be.true;
-        expect(association.businessObject.deleting).not.to.be.true;
-        expect(association.businessObject.unlocking).not.to.be.true;
-        expect(dataObjectReference.businessObject.adding).not.to.be.true;
+        expect(association.businessObject.isAdding).to.be.true;
+        expect(association.businessObject.isRemoving).not.to.be.true;
+        expect(association.businessObject.isUnlocking).not.to.be.true;
+        expect(dataObjectReference.businessObject.isAdding).not.to.be.true;
       }));
 
 
@@ -2077,15 +2065,15 @@ describe('features/popup-menu - replace menu provider', function() {
         // then
         expect(queryBodyEntries()).to.have.length(0);
         expect(queryEntry('toggle-is-collection')).to.exist;
-        expect(queryEntry('toggle-adding')).to.exist;
-        expect(queryEntry('toggle-deleting')).to.exist;
-        expect(queryEntry('toggle-CO')).to.exist;
+        expect(queryEntry('toggle-adding')).not.to.exist;
+        expect(queryEntry('toggle-deleting')).not.to.exist;
+        expect(queryEntry('toggle-is-CO')).to.exist;
         expect(queryEntry('replace-with-data-store-reference')).to.be.null;
         expect(queryEntry('replace-with-data-object-reference')).to.be.null;
       }));
 
 
-      it('should activate a data object flag', inject(function(elementRegistry) {
+      it('should activate the case-object flag', inject(function(elementRegistry) {
 
         // given
         var dataObjectReference = elementRegistry.get('DataObjectReference_1');
@@ -2093,40 +2081,37 @@ describe('features/popup-menu - replace menu provider', function() {
         openPopup(dataObjectReference);
 
         // when
-        triggerAction('toggle-adding');
+        triggerAction('toggle-is-CO');
 
         // then
-        expect(dataObjectReference.businessObject.adding).to.be.true;
-        expect(dataObjectReference.businessObject.deleting).not.to.be.true;
-        expect(dataObjectReference.businessObject.CO).not.to.be.true;
+        expect(dataObjectReference.businessObject.dataObjectRef.isCO).to.be.true;
+        expect(dataObjectReference.businessObject.dataObjectRef.isCollection).not.to.be.true;
       }));
 
 
-      it('should restrict conflicting data object flags', inject(function(elementRegistry) {
+      it('should keep adding and deleting mutually exclusive', inject(function(canvas, elementRegistry, modeling) {
 
         // given
+        var task = modeling.createShape(
+          { type: 'bpmn:Task' },
+          { x: 100, y: 100 },
+          canvas.getRootElement()
+        );
         var dataObjectReference = elementRegistry.get('DataObjectReference_1');
+        var association = modeling.connect(task, dataObjectReference, {
+          type: 'bpmn:DataOutputAssociation'
+        });
 
-        openPopup(dataObjectReference);
+        openPopup(association);
 
         // when
         triggerAction('toggle-adding');
-        openPopup(dataObjectReference);
-        triggerAction('toggle-CO');
-
-        // then
-        expect(dataObjectReference.businessObject.adding).not.to.be.true;
-        expect(dataObjectReference.businessObject.deleting).not.to.be.true;
-        expect(dataObjectReference.businessObject.CO).to.be.true;
-
-        // when
-        openPopup(dataObjectReference);
+        openPopup(association);
         triggerAction('toggle-deleting');
 
         // then
-        expect(dataObjectReference.businessObject.adding).not.to.be.true;
-        expect(dataObjectReference.businessObject.deleting).to.be.true;
-        expect(dataObjectReference.businessObject.CO).not.to.be.true;
+        expect(association.businessObject.isAdding).not.to.be.true;
+        expect(association.businessObject.isRemoving).to.be.true;
       }));
 
 
@@ -2141,11 +2126,11 @@ describe('features/popup-menu - replace menu provider', function() {
         // when
         triggerAction('toggle-is-collection');
         openPopup(dataObjectReference);
-        triggerAction('toggle-CO');
+        triggerAction('toggle-is-CO');
 
         // then
         expect(dataObject.isCollection).not.to.be.true;
-        expect(dataObjectReference.businessObject.CO).to.be.true;
+        expect(dataObject.isCO).to.be.true;
 
         // when
         openPopup(dataObjectReference);
@@ -2153,7 +2138,7 @@ describe('features/popup-menu - replace menu provider', function() {
 
         // then
         expect(dataObject.isCollection).to.be.true;
-        expect(dataObjectReference.businessObject.CO).not.to.be.true;
+        expect(dataObject.isCO).not.to.be.true;
       }));
 
 
@@ -2186,10 +2171,10 @@ describe('features/popup-menu - replace menu provider', function() {
         openPopup(dataStoreReference);
 
         // then
-        expect(queryBodyEntries()).to.have.length(1);
+        expect(queryBodyEntries()).to.have.length(0);
         expect(queryEntry('toggle-is-collection')).to.be.null;
         expect(queryEntry('replace-with-data-store-reference')).to.be.null;
-        expect(queryEntry('replace-with-data-object-reference')).to.exist;
+        expect(queryEntry('replace-with-data-object-reference')).to.be.null;
       }));
 
 
@@ -2222,8 +2207,8 @@ describe('features/popup-menu - replace menu provider', function() {
         openPopup(dataStoreReferenceWithinParticipant);
 
         // then
-        expect(queryBodyEntries()).to.have.length(1);
-        expect(queryEntry('replace-with-data-object-reference')).to.exist;
+        expect(queryBodyEntries()).to.have.length(0);
+        expect(queryEntry('replace-with-data-object-reference')).to.be.null;
       }));
 
 
@@ -2976,7 +2961,7 @@ describe('features/popup-menu - replace menu provider', function() {
       }));
 
 
-      it('should set default link name for a link catch event', inject(function(elementRegistry) {
+      it('should not offer link catch event replacement', inject(function(elementRegistry) {
 
         // given
         var event = elementRegistry.get('IntermediateEvent');
@@ -2984,28 +2969,11 @@ describe('features/popup-menu - replace menu provider', function() {
         // when
         openPopup(event);
 
-        triggerAction('replace-with-link-intermediate-catch');
-
-        // then
-        event = elementRegistry.get('IntermediateEvent');
-
-        expect(event).to.exist;
-        expect(is(event, 'bpmn:IntermediateCatchEvent'), 'is not a catch event').to.be.true;
-
-        var eventBo = event.businessObject,
-            eventDefinitions = eventBo.eventDefinitions;
-
-        expect(eventDefinitions).to.exist;
-        expect(eventDefinitions).to.have.length(1);
-
-        var eventDefinition = eventDefinitions[ 0 ];
-
-        expect(is(eventDefinition, 'bpmn:LinkEventDefinition')).to.be.true;
-        expect(eventDefinition.name, 'name is not set').to.eql('');
+        expect(queryEntry('replace-with-link-intermediate-catch')).to.be.null;
       }));
 
 
-      it('should set default link name for a link throw event', inject(function(elementRegistry) {
+      it('should not offer link throw event replacement', inject(function(elementRegistry) {
 
         // given
         var event = elementRegistry.get('IntermediateEvent');
@@ -3013,24 +2981,7 @@ describe('features/popup-menu - replace menu provider', function() {
         // when
         openPopup(event);
 
-        triggerAction('replace-with-link-intermediate-throw');
-
-        // then
-        event = elementRegistry.get('IntermediateEvent');
-
-        expect(event).to.exist;
-        expect(is(event, 'bpmn:IntermediateThrowEvent'), 'is not a throw event').to.be.true;
-
-        var eventBo = event.businessObject,
-            eventDefinitions = eventBo.eventDefinitions;
-
-        expect(eventDefinitions).to.exist;
-        expect(eventDefinitions).to.have.length(1);
-
-        var eventDefinition = eventDefinitions[ 0 ];
-
-        expect(is(eventDefinition, 'bpmn:LinkEventDefinition')).to.be.true;
-        expect(eventDefinition.name, 'name is not set').to.eql('');
+        expect(queryEntry('replace-with-link-intermediate-throw')).to.be.null;
       }));
     });
 

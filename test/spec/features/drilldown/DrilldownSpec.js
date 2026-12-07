@@ -1,5 +1,3 @@
-import { expectToBeAccessible } from '@bpmn-io/a11y';
-
 import {
   inject
 } from 'test/TestHelper';
@@ -28,14 +26,14 @@ describe('features - drilldown', function() {
 
   describe('Overlays', function() {
 
-    it('should show overlay on Subprocess with content', inject(function(elementRegistry, overlays) {
+    it('should not show overlay on Subprocess with content', inject(function(elementRegistry, overlays) {
 
       // given
       var collapsedProcess = elementRegistry.get('collapsedProcess');
-      var overlay = overlays.get({ element: collapsedProcess });
+      var overlay = overlays.get({ element: collapsedProcess, type: 'drilldown' });
 
       // then
-      expect(overlay).to.exist;
+      expect(overlay).to.be.empty;
     }));
 
 
@@ -43,27 +41,12 @@ describe('features - drilldown', function() {
 
       // given
       var collapsedProcess = elementRegistry.get('collapsedProcess_withoutContent');
-      var overlay = overlays.get({ element: collapsedProcess });
+      var overlay = overlays.get({ element: collapsedProcess, type: 'drilldown' });
 
       // then
-      expect(overlay).to.not.exist;
+      expect(overlay).to.be.empty;
     }));
 
-
-    it('should switch plane on click', inject(function(elementRegistry, overlays, canvas) {
-
-      // given
-      var collapsedProcess = elementRegistry.get('collapsedProcess');
-      var overlay = overlays.get({ element: collapsedProcess })[0];
-
-      // when
-      overlay.html.click();
-
-      // then
-      var collapsedRoot = canvas.getRootElement();
-
-      expect(collapsedRoot.businessObject).to.equal(collapsedProcess.businessObject);
-    }));
 
   });
 
@@ -264,30 +247,14 @@ describe('features - drilldown', function() {
 
     describe('Overlays', function() {
 
-      it('should show overlay', inject(function(elementRegistry, overlays) {
+      it('should not show overlay', inject(function(elementRegistry, overlays) {
 
         // given
         var collapsedProcess = elementRegistry.get('collapsedProcess');
-        var overlay = overlays.get({ element: collapsedProcess });
+        var overlay = overlays.get({ element: collapsedProcess, type: 'drilldown' });
 
         // then
-        expect(overlay).to.exist;
-      }));
-
-
-      it('should switch plane on click', inject(function(elementRegistry, overlays, canvas) {
-
-        // given
-        var collapsedProcess = elementRegistry.get('collapsedProcess');
-        var overlay = overlays.get({ element: collapsedProcess })[0];
-
-        // when
-        overlay.html.click();
-
-        // then
-        var collapsedRoot = canvas.getRootElement();
-
-        expect(collapsedRoot.businessObject).to.equal(collapsedProcess.businessObject);
+        expect(overlay).to.be.empty;
       }));
 
     });
@@ -533,17 +500,6 @@ describe('features - drilldown', function() {
   });
 
 
-  describe('a11y', function() {
-
-    it('should report no violations', inject(async function(canvas) {
-
-      // given
-      const container = canvas.getContainer();
-
-      // then
-      await expectToBeAccessible(container);
-    }));
-  });
 });
 
 

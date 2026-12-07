@@ -857,48 +857,41 @@ describe('Modeler', function() {
   });
 
 
-  describe('drill down', function() {
+  describe('subprocess navigation', function() {
 
-    function verifyDrilldown() {
+    function verifyNoDrilldown() {
 
       var drilldown = container.querySelector('.bjs-drilldown');
-      var breadcrumbs = container.querySelector('.bjs-breadcrumbs');
-      var djsContainer = container.querySelector('.djs-container');
 
-      // assume
-      expect(drilldown).to.exist;
-      expect(breadcrumbs).to.exist;
-      expect(djsContainer.classList.contains('bjs-breadcrumbs-shown')).to.be.false;
-
-      // when
-      drilldown.click();
-
-      // then
-      expect(djsContainer.classList.contains('bjs-breadcrumbs-shown')).to.be.true;
+      expect(drilldown).not.to.exist;
     }
 
-    it('should allow drill down into collapsed sub-process', function() {
+    it('should not show drilldown for collapsed sub-process', function() {
       var xml = require('../fixtures/bpmn/collapsed-sub-process.bpmn');
-      return createModeler(xml).then(verifyDrilldown);
+      return createModeler(xml).then(verifyNoDrilldown);
     });
 
 
-    it('should allow drill down into collapsed sub-process after viewer.open', function() {
+    it('should not show drilldown after viewer.open', function() {
       var xml = require('../fixtures/bpmn/collapsed-sub-process.bpmn');
       return createModeler(xml)
         .then(function() {
           return modeler.open('rootProcess_diagram');
         })
-        .then(verifyDrilldown);
+        .then(verifyNoDrilldown);
     });
 
 
-    it('should allow drill down into legacy collapsed sub-process', function() {
+    it('should not show drilldown for legacy collapsed sub-process', function() {
       var xml = require('../fixtures/bpmn/collapsed-sub-process-legacy.bpmn');
 
-      return createModeler(xml).then(verifyDrilldown);
+      return createModeler(xml).then(verifyNoDrilldown);
     });
 
+  });
+
+
+  describe('collapsed subprocess modeling', function() {
 
     it('should allow creation of groups in collapsed subprocesses', function() {
       var xml = require('../fixtures/bpmn/collapsed-sub-process.bpmn');

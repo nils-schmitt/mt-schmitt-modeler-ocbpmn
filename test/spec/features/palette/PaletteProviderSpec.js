@@ -44,7 +44,8 @@ describe('features/palette', function() {
     var entries = domQueryAll('.entry', paletteElement);
 
     // then
-    expect(entries.length).to.equal(14);
+    expect(entries.length).to.equal(13);
+    expect(domQuery('.entry[data-action="create.group"]', paletteElement)).not.to.exist;
   }));
 
 

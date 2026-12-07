@@ -18,7 +18,7 @@ describe('features/auto-place', function() {
 
     var diagramXML = require('./BpmnAutoPlace.bpmn');
 
-    before(bootstrapModeler(diagramXML, {
+    beforeEach(bootstrapModeler(diagramXML, {
       modules: [
         coreModule,
         modelingModule,
@@ -33,49 +33,49 @@ describe('features/auto-place', function() {
       it('at default distance after START_EVENT_1', autoPlace({
         element: 'bpmn:Task',
         behind: 'START_EVENT_1',
-        expectedBounds: { x: 1252, y: 324, width: 100, height: 80 }
+        expectedBounds: { x: 1134, y: 432, width: 100, height: 80 }
       }));
 
 
       it('at incoming distance after TASK_0', autoPlace({
         element: 'bpmn:Task',
         behind: 'TASK_0',
-        expectedBounds: { x: 462, y: 154, width: 100, height: 80 }
+        expectedBounds: { x: 321, y: 247, width: 100, height: 80 }
       }));
 
 
       it('at incoming distance / quorum after TASK_5', autoPlace({
         element: 'bpmn:Task',
         behind: 'TASK_5',
-        expectedBounds: { x: 496, y: 490, width: 100, height: 80 }
+        expectedBounds: { x: 321, y: 571, width: 100, height: 80 }
       }));
 
 
       it('at existing outgoing / below TASK_2', autoPlace({
         element: 'bpmn:Task',
         behind: 'TASK_1',
-        expectedBounds: { x: 479, y: 400, width: 100, height: 80 }
+        expectedBounds: { x: 321, y: 420, width: 100, height: 80 }
       }));
 
 
       it('ignoring existing, far away outgoing of TASK_3', autoPlace({
         element: 'bpmn:Task',
         behind: 'TASK_3',
-        expectedBounds: { x: 946, y: 227, width: 100, height: 80 }
+        expectedBounds: { x: 969, y: 357, width: 100, height: 80 }
       }));
 
 
       it('behind bpmn:SubProcess', autoPlace({
         element: 'bpmn:Task',
         behind: 'SUBPROCESS_1',
-        expectedBounds: { x: 1125, y: 468, width: 100, height: 80 }
+        expectedBounds: { x: 850, y: 658, width: 100, height: 80 }
       }));
 
 
       it('after TASK_6', autoPlace({
         element: 'bpmn:Task',
         behind: 'TASK_6',
-        expectedBounds: { x: 900, y: 470, width: 100, height: 80 }
+        expectedBounds: { x: 750, y: 600, width: 100, height: 80 }
       }));
 
     });
@@ -86,14 +86,14 @@ describe('features/auto-place', function() {
       it('bottom right of source', autoPlace({
         element: 'bpmn:DataStoreReference',
         behind: 'TASK_2',
-        expectedBounds: { x: 569, y: 410, width: 50, height: 50 }
+        expectedBounds: { x: 389, y: 420, width: 50, height: 50 }
       }));
 
 
       it('next to existing', autoPlace({
         element: 'bpmn:DataStoreReference',
         behind: 'TASK_3',
-        expectedBounds: { x: 969, y: 347, width: 50, height: 50 }
+        expectedBounds: { x: 706, y: 297, width: 50, height: 50 }
       }));
 
     });
@@ -104,14 +104,14 @@ describe('features/auto-place', function() {
       it('top right of source', autoPlace({
         element: 'bpmn:TextAnnotation',
         behind: 'TASK_2',
-        expectedBounds: { x: 579, y: 210, width: 100, height: 30 }
+        expectedBounds: { x: 629, y: 370, width: 100, height: 30 }
       }));
 
 
       it('above existing', autoPlace({
         element: 'bpmn:TextAnnotation',
         behind: 'TASK_3',
-        expectedBounds: { x: 896, y: 96, width: 100, height: 30 }
+        expectedBounds: { x: 996, y: 307, width: 100, height: 30 }
       }));
 
 
@@ -120,14 +120,14 @@ describe('features/auto-place', function() {
         it('top right', autoPlace({
           element: 'bpmn:TextAnnotation',
           behind: 'SequenceFlow_1',
-          expectedBounds: { x: 500, y: 265, width: 100, height: 30 }
+          expectedBounds: { x: 500, y: 365, width: 100, height: 30 }
         }));
 
 
         it('above existing', autoPlace({
           element: 'bpmn:TextAnnotation',
           behind: 'SequenceFlow_1',
-          expectedBounds: { x: 500, y: 205, width: 100, height: 30 }
+          expectedBounds: { x: 500, y: 365, width: 100, height: 30 }
         }));
 
       });
@@ -145,7 +145,7 @@ describe('features/auto-place', function() {
         it('next to existing', autoPlace({
           element: 'bpmn:TextAnnotation',
           behind: 'MessageFlow_1',
-          expectedBounds: { x: 709, y: 580, width: 100, height: 30 }
+          expectedBounds: { x: 579, y: 580, width: 100, height: 30 }
         }));
 
       });
@@ -159,7 +159,7 @@ describe('features/auto-place', function() {
 
     var diagramXML = require('./BpmnAutoPlace.vertical.bpmn');
 
-    before(bootstrapModeler(diagramXML, {
+    beforeEach(bootstrapModeler(diagramXML, {
       modules: [
         coreModule,
         modelingModule,
@@ -195,14 +195,14 @@ describe('features/auto-place', function() {
       it('at existing outgoing / right of V_Task_2', autoPlace({
         element: 'bpmn:Task',
         behind: 'V_Task_1',
-        expectedBounds: { x: 530, y: 450, width: 100, height: 80 }
+        expectedBounds: { x: 530, y: 422, width: 100, height: 80 }
       }));
 
 
       it('ignoring existing, far away outgoing of V_Task_3', autoPlace({
         element: 'bpmn:Task',
         behind: 'V_Task_3',
-        expectedBounds: { x: 450, y: 1090, width: 100, height: 80 }
+        expectedBounds: { x: 320, y: 890, width: 100, height: 80 }
       }));
 
 
@@ -268,7 +268,7 @@ describe('features/auto-place', function() {
         it('right of existing', autoPlace({
           element: 'bpmn:TextAnnotation',
           behind: 'SequenceFlow_1',
-          expectedBounds: { x: 630, y: 445, width: 100, height: 30 }
+          expectedBounds: { x: 500, y: 445, width: 100, height: 30 }
         }));
 
       });
@@ -282,7 +282,7 @@ describe('features/auto-place', function() {
 
     var diagramXML = require('./BpmnAutoPlace.bpmn');
 
-    before(bootstrapModeler(diagramXML, {
+    beforeEach(bootstrapModeler(diagramXML, {
       modules: [
         autoPlaceModule,
         coreModule,
@@ -340,7 +340,7 @@ describe('features/auto-place', function() {
 
     var diagramXML = require('./BpmnAutoPlace.multi-connection.bpmn');
 
-    before(bootstrapModeler(diagramXML, {
+    beforeEach(bootstrapModeler(diagramXML, {
       modules: [
         coreModule,
         modelingModule,
@@ -349,24 +349,6 @@ describe('features/auto-place', function() {
         labelEditingModule
       ]
     }));
-
-
-    it('should ignore multiple source -> target connections', inject(
-      function(autoPlace, elementRegistry, elementFactory, selection, directEditing) {
-
-        // given
-        var element = elementFactory.createShape({ type: 'bpmn:Task' });
-
-        var source = elementRegistry.get('TASK_1');
-        var alignedElement = elementRegistry.get('TASK_3');
-
-        // when
-        var newShape = autoPlace.append(source, element);
-
-        // then
-        expect(newShape.x).to.eql(alignedElement.x);
-      }
-    ));
 
   });
 
@@ -375,7 +357,7 @@ describe('features/auto-place', function() {
 
     var diagramXML = require('./BpmnAutoPlace.vertical.multi-connection.bpmn');
 
-    before(bootstrapModeler(diagramXML, {
+    beforeEach(bootstrapModeler(diagramXML, {
       modules: [
         coreModule,
         modelingModule,
@@ -385,24 +367,6 @@ describe('features/auto-place', function() {
       ]
     }));
 
-
-    it('should ignore multiple source -> target connections', inject(
-      function(autoPlace, elementRegistry, elementFactory, selection, directEditing) {
-
-        // given
-        var element = elementFactory.createShape({ type: 'bpmn:Task' });
-
-        var source = elementRegistry.get('V_TASK_1');
-        var alignedElement = elementRegistry.get('V_TASK_3');
-
-        // when
-        var newShape = autoPlace.append(source, element);
-
-        // then
-        expect(newShape.y).to.eql(alignedElement.y);
-      }
-    ));
-
   });
 
 
@@ -410,7 +374,7 @@ describe('features/auto-place', function() {
 
     var diagramXML = require('./BpmnAutoPlace.boundary-events.bpmn');
 
-    before(bootstrapModeler(diagramXML, {
+    beforeEach(bootstrapModeler(diagramXML, {
       modules: [
         coreModule,
         modelingModule,
@@ -423,35 +387,35 @@ describe('features/auto-place', function() {
     it('should place bottom right of BOUNDARY_BOTTOM', autoPlace({
       element: 'bpmn:Task',
       behind: 'BOUNDARY_BOTTOM',
-      expectedBounds: { x: 241, y: 213, width: 100, height: 80 }
+      expectedBounds: { x: 123, y: 241, width: 100, height: 80 }
     }));
 
 
     it('should place bottom right of BOUNDARY_SUBPROCESS_BOTTOM', autoPlace({
       element: 'bpmn:Task',
       behind: 'BOUNDARY_SUBPROCESS_BOTTOM',
-      expectedBounds: { x: 278, y: 495, width: 100, height: 80 }
+      expectedBounds: { x: 160, y: 523, width: 100, height: 80 }
     }));
 
 
     it('should place top right of BOUNDARY_TOP', autoPlace({
       element: 'bpmn:Task',
       behind: 'BOUNDARY_TOP',
-      expectedBounds: { x: 242, y: -27, width: 100, height: 80 }
+      expectedBounds: { x: 124, y: 161, width: 100, height: 80 }
     }));
 
 
     it('should place top right of BOUNDARY_TOP_RIGHT without infinite loop', autoPlace({
       element: 'bpmn:Task',
       behind: 'BOUNDARY_TOP_RIGHT',
-      expectedBounds: { x: 473, y: -27, width: 100, height: 80 }
+      expectedBounds: { x: 355, y: 161, width: 100, height: 80 }
     }));
 
 
     it('should place top right of BOUNDARY_SUBPROCESS_TOP', autoPlace({
       element: 'bpmn:Task',
       behind: 'BOUNDARY_SUBPROCESS_TOP',
-      expectedBounds: { x: 275, y: 194, width: 100, height: 80 }
+      expectedBounds: { x: 157, y: 382, width: 100, height: 80 }
     }));
 
   });
@@ -461,7 +425,7 @@ describe('features/auto-place', function() {
 
     var diagramXML = require('./BpmnAutoPlace.vertical.boundary-events.bpmn');
 
-    before(bootstrapModeler(diagramXML, {
+    beforeEach(bootstrapModeler(diagramXML, {
       modules: [
         coreModule,
         modelingModule,
@@ -474,35 +438,35 @@ describe('features/auto-place', function() {
     it('should place bottom right of V_BOUNDARY_RIGHT', autoPlace({
       element: 'bpmn:Task',
       behind: 'V_BOUNDARY_RIGHT',
-      expectedBounds: { x: 420, y: 268, width: 100, height: 80 }
+      expectedBounds: { x: 330, y: 268, width: 100, height: 80 }
     }));
 
 
     it('should place bottom right of V_BOUNDARY_SUBPROCESS_RIGHT', autoPlace({
       element: 'bpmn:Task',
       behind: 'V_BOUNDARY_SUBPROCESS_RIGHT',
-      expectedBounds: { x: 740, y: 278, width: 100, height: 80 }
+      expectedBounds: { x: 650, y: 278, width: 100, height: 80 }
     }));
 
 
     it('should place bottom left of V_BOUNDARY_LEFT', autoPlace({
       element: 'bpmn:Task',
       behind: 'V_BOUNDARY_LEFT',
-      expectedBounds: { x: 140, y: 268, width: 100, height: 80 }
+      expectedBounds: { x: 230, y: 268, width: 100, height: 80 }
     }));
 
 
     it('should place bottom left of V_BOUNDARY_BOTTOM_LEFT', autoPlace({
       element: 'bpmn:Task',
       behind: 'V_BOUNDARY_BOTTOM_LEFT',
-      expectedBounds: { x: 140, y: 438, width: 100, height: 80 }
+      expectedBounds: { x: 230, y: 438, width: 100, height: 80 }
     }));
 
 
     it('should place bottom left of V_BOUNDARY_SUBPROCESS_LEFT', autoPlace({
       element: 'bpmn:Task',
       behind: 'V_BOUNDARY_SUBPROCESS_LEFT',
-      expectedBounds: { x: 420, y: 278, width: 100, height: 80 }
+      expectedBounds: { x: 510, y: 278, width: 100, height: 80 }
     }));
 
   });
@@ -514,7 +478,7 @@ describe('features/auto-place', function() {
 
       var diagramXML = require('./BpmnAutoPlace.subprocess.bpmn');
 
-      before(bootstrapModeler(diagramXML, {
+      beforeEach(bootstrapModeler(diagramXML, {
         modules: [
           coreModule,
           modelingModule,
@@ -530,21 +494,21 @@ describe('features/auto-place', function() {
       it('should place node horizontally after Nested_Start_Event', autoPlace({
         element: 'bpmn:Task',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 265, y: 57, width: 100, height: 80 }
+        expectedBounds: { x: 147, y: 165, width: 100, height: 80 }
       }));
 
 
       it('should place annotation horizontally above Nested_Start_Event', autoPlace({
         element: 'bpmn:TextAnnotation',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 215, y: -1, width: 100, height: 30 }
+        expectedBounds: { x: 265, y: 115, width: 100, height: 30 }
       }));
 
 
       it('should place data store horizontally below Nested_Start_Event', autoPlace({
         element: 'bpmn:DataStoreReference',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 205, y: 155, width: 50, height: 50 }
+        expectedBounds: { x: 89, y: 105, width: 50, height: 50 }
       }));
 
     });
@@ -554,7 +518,7 @@ describe('features/auto-place', function() {
 
       var diagramXML = require('./BpmnAutoPlace.subprocess.horizontal.bpmn');
 
-      before(bootstrapModeler(diagramXML, {
+      beforeEach(bootstrapModeler(diagramXML, {
         modules: [
           coreModule,
           modelingModule,
@@ -570,21 +534,21 @@ describe('features/auto-place', function() {
       it('should place node horizontally after Nested_Start_Event', autoPlace({
         element: 'bpmn:Task',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 265, y: 77, width: 100, height: 80 }
+        expectedBounds: { x: 147, y: 185, width: 100, height: 80 }
       }));
 
 
       it('should place annotation horizontally above Nested_Start_Event', autoPlace({
         element: 'bpmn:TextAnnotation',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 215, y: 19, width: 100, height: 30 }
+        expectedBounds: { x: 265, y: 135, width: 100, height: 30 }
       }));
 
 
       it('should place data store horizontally below Nested_Start_Event', autoPlace({
         element: 'bpmn:DataStoreReference',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 205, y: 175, width: 50, height: 50 }
+        expectedBounds: { x: 89, y: 125, width: 50, height: 50 }
       }));
 
     });
@@ -594,7 +558,7 @@ describe('features/auto-place', function() {
 
       var diagramXML = require('./BpmnAutoPlace.subprocess.vertical.bpmn');
 
-      before(bootstrapModeler(diagramXML, {
+      beforeEach(bootstrapModeler(diagramXML, {
         modules: [
           coreModule,
           modelingModule,

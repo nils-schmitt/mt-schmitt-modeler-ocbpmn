@@ -340,7 +340,7 @@ describe('features - context-pad', function() {
       expectContextPadEntries('DataStoreReference', [
         'connect',
         'append.text-annotation',
-        'replace',
+        '!replace',
         '!append.end-event'
       ]);
     }));
@@ -606,7 +606,7 @@ describe('features - context-pad', function() {
 
           // then
           var replaceMenuEntries = domQueryAll('[data-id$="-boundary"]', getPopupMenu());
-          expect(replaceMenuEntries).to.have.length(12);
+          expect(replaceMenuEntries).to.have.length(9);
         }
       ));
 
