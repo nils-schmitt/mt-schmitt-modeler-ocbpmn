@@ -351,6 +351,7 @@ describe('features - context-pad', function() {
       expectContextPadEntries('DataObjectReference', [
         'connect',
         'append.text-annotation',
+        'append.data-object-reference',
         'replace',
         '!append.end-event'
       ]);
@@ -688,6 +689,94 @@ describe('features - context-pad', function() {
       // then
       expect(element.outgoing).to.have.length(1);
     }));
+
+    it('should append a data object reference to a start event', inject(
+      function(elementRegistry, contextPad) {
+
+        // given
+        var startEvent = elementRegistry.get('StartEvent_1');
+
+        contextPad.open(startEvent);
+
+        // when
+        contextPad.trigger('click', padEvent('append.data-object-reference'));
+
+        // then
+        var dataAssociation = startEvent.outgoing.find(function(connection) {
+          return is(connection, 'bpmn:DataOutputAssociation') &&
+                 is(connection.target, 'bpmn:DataObjectReference');
+        });
+
+        expect(dataAssociation).to.exist;
+      }
+    ));
+
+  });
+
+  describe('context-pad auto place with a link association', function() {
+
+    var linkedDiagramXML = require('../modeling/behavior/DataObjectBehavior.create-data-association.bpmn');
+
+    beforeEach(bootstrapModeler(linkedDiagramXML, {
+      modules: testModules.concat(autoPlaceModule)
+    }));
+
+    it('should append data object reference', inject(
+      function(canvas, contextPad, modeling) {
+
+        // given
+        var root = canvas.getRootElement(),
+            task = root.children.find(function(element) {
+              return is(element, 'bpmn:Task');
+            }),
+            source = root.children.find(function(element) {
+              return is(element, 'bpmn:DataObjectReference');
+            });
+
+        var target = modeling.createShape(
+          { type: 'bpmn:DataObjectReference' },
+          { x: 330, y: 250 },
+          root
+        );
+        var linkAssociation = modeling.connect(source, target);
+
+        modeling.connect(task, linkAssociation);
+
+        contextPad.open(task);
+
+        // when
+        contextPad.trigger('click', padEvent('append.data-object-reference'));
+
+        // then
+        var appendedAssociation = task.outgoing.find(function(connection) {
+          return is(connection, 'bpmn:DataOutputAssociation') &&
+                 is(connection.target, 'bpmn:DataObjectReference');
+        });
+
+        expect(appendedAssociation).to.exist;
+      }
+    ));
+
+    it('should append a linked data object reference to a data object reference', inject(
+      function(elementRegistry, contextPad) {
+
+        // given
+        var source = elementRegistry.get('DataObjectReference_1');
+
+        contextPad.open(source);
+
+        // when
+        contextPad.trigger('click', padEvent('append.data-object-reference'));
+
+        // then
+        var linkAssociation = source.outgoing.find(function(connection) {
+          return is(connection, 'ocbpmn:LinkAssociation') &&
+                 is(connection.target, 'bpmn:DataObjectReference');
+        });
+
+        expect(linkAssociation).to.exist;
+      }
+    ));
 
   });
 
