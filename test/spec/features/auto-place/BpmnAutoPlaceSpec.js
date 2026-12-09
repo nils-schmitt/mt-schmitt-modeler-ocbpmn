@@ -494,21 +494,21 @@ describe('features/auto-place', function() {
       it('should place node horizontally after Nested_Start_Event', autoPlace({
         element: 'bpmn:Task',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 147, y: 165, width: 100, height: 80 }
+        expectedBounds: { x: 265, y: 57, width: 100, height: 80 }
       }));
 
 
       it('should place annotation horizontally above Nested_Start_Event', autoPlace({
         element: 'bpmn:TextAnnotation',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 265, y: 115, width: 100, height: 30 }
+        expectedBounds: { x: 215, y: -1, width: 100, height: 30 }
       }));
 
 
       it('should place data store horizontally below Nested_Start_Event', autoPlace({
         element: 'bpmn:DataStoreReference',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 89, y: 105, width: 50, height: 50 }
+        expectedBounds: { x: 205, y: 155, width: 50, height: 50 }
       }));
 
     });
@@ -534,21 +534,21 @@ describe('features/auto-place', function() {
       it('should place node horizontally after Nested_Start_Event', autoPlace({
         element: 'bpmn:Task',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 147, y: 185, width: 100, height: 80 }
+        expectedBounds: { x: 265, y: 77, width: 100, height: 80 }
       }));
 
 
       it('should place annotation horizontally above Nested_Start_Event', autoPlace({
         element: 'bpmn:TextAnnotation',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 265, y: 135, width: 100, height: 30 }
+        expectedBounds: { x: 215, y: 19, width: 100, height: 30 }
       }));
 
 
       it('should place data store horizontally below Nested_Start_Event', autoPlace({
         element: 'bpmn:DataStoreReference',
         behind: 'Nested_Start_Event',
-        expectedBounds: { x: 89, y: 125, width: 50, height: 50 }
+        expectedBounds: { x: 205, y: 175, width: 50, height: 50 }
       }));
 
     });

@@ -118,6 +118,35 @@ describe('import - associations', function() {
     });
 
 
+    it('link association -> data input and output', function() {
+
+      var xml = require('./AssociationSpec.link-association.bpmn');
+
+      // given
+      return bootstrapViewer(xml)().then(function(result) {
+
+        var err = result.error;
+
+        // then
+        expect(err).not.to.exist;
+
+        expectRendered([
+          'LinkAssociation',
+          'DataInputAssociation',
+          'DataOutputAssociation'
+        ]);
+
+        inject(function(elementRegistry) {
+
+          expect(elementRegistry.get('DataInputAssociation').source.id)
+            .to.equal('LinkAssociation');
+          expect(elementRegistry.get('DataOutputAssociation').target.id)
+            .to.equal('LinkAssociation');
+        })();
+      });
+    });
+
+
     it('in collaboration', function() {
 
       var xml = require('./AssociationSpec.collaboration.bpmn');

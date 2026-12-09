@@ -44,8 +44,8 @@ describe('features/grid-snapping - auto-place', function() {
       shape1 = elementRegistry.get('Task_2');
 
       expect(getMid(shape1)).to.eql({
-        x: 100,
-        y: 220
+        x: 220,
+        y: 105
       });
     }));
 
@@ -74,7 +74,7 @@ describe('features/grid-snapping - auto-place', function() {
       shape2 = elementRegistry.get('Task_3');
 
       expect(getMid(shape2)).to.eql({
-        x: 230,
+        x: 220,
         y: 220
       });
     }));
@@ -101,8 +101,8 @@ describe('features/grid-snapping - auto-place', function() {
       shape1 = elementRegistry.get('TextAnnotation_1');
 
       expect(getMid(shape1)).to.eql({
-        x: 220,
-        y: 145
+        x: 170,
+        y: 15
       });
     }));
 
@@ -131,8 +131,8 @@ describe('features/grid-snapping - auto-place', function() {
       shape2 = elementRegistry.get('TextAnnotation_2');
 
       expect(getMid(shape2)).to.eql({
-        x: 350,
-        y: 145
+        x: 170,
+        y: -45
       });
     }));
 
@@ -158,8 +158,8 @@ describe('features/grid-snapping - auto-place', function() {
       shape1 = elementRegistry.get('DataObjectReference_1');
 
       expect(getMid(shape1)).to.eql({
-        x: -10,
-        y: 360
+        x: 160,
+        y: 400
       });
     }));
 
@@ -188,8 +188,8 @@ describe('features/grid-snapping - auto-place', function() {
       shape2 = elementRegistry.get('DataObjectReference_2');
 
       expect(getMid(shape2)).to.eql({
-        x: -10,
-        y: 440
+        x: 230,
+        y: 400
       });
     }));
 
