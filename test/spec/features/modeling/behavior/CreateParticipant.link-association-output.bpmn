@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:ocbpmn="http://ocbpmn.org/schema/bpmn" id="sample-diagram" targetNamespace="http://bpmn.io/schema/bpmn" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd">
+  <bpmn2:process id="Process_1" isExecutable="false">
+    <bpmn2:startEvent id="StartEvent_1">
+      <bpmn2:dataOutputAssociation id="DataOutputAssociation_19yerc0">
+        <bpmn2:targetRef>LinkAssociation_1j8dum1</bpmn2:targetRef>
+      </bpmn2:dataOutputAssociation>
+    </bpmn2:startEvent>
+    <bpmn2:dataObjectReference id="DataObjectReference_08xur12" dataObjectRef="DataObject_1p87wb9" />
+    <bpmn2:dataObject id="DataObject_1p87wb9" />
+    <bpmn2:dataObjectReference id="DataObjectReference_0swdd1r" dataObjectRef="DataObject_10imwf5" />
+    <bpmn2:dataObject id="DataObject_10imwf5" />
+    <ocbpmn:linkAssociation id="LinkAssociation_1j8dum1" associationDirection="None" sourceRef="DataObjectReference_08xur12" targetRef="DataObjectReference_0swdd1r" />
+  </bpmn2:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="412" y="240" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjectReference_08xur12_di" bpmnElement="DataObjectReference_08xur12">
+        <dc:Bounds x="352" y="315" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjectReference_0swdd1r_di" bpmnElement="DataObjectReference_0swdd1r">
+        <dc:Bounds x="462" y="315" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="LinkAssociation_1j8dum1_di" bpmnElement="LinkAssociation_1j8dum1">
+        <di:waypoint x="388" y="340" />
+        <di:waypoint x="462" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_19yerc0_di" bpmnElement="DataOutputAssociation_19yerc0">
+        <di:waypoint x="430" y="276" />
+        <di:waypoint x="430" y="340" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn2:definitions>

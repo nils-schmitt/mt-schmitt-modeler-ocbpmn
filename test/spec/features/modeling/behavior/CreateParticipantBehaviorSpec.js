@@ -1,5 +1,6 @@
 import {
   bootstrapModeler,
+  getBpmnJS,
   inject
 } from 'test/TestHelper';
 
@@ -216,7 +217,6 @@ describe('features/modeling - create participant', function() {
 
     });
 
-
     describe('moving process children', function() {
 
       var processDiagramXML = require('../../../../fixtures/bpmn/collaboration/process.bpmn');
@@ -301,6 +301,34 @@ describe('features/modeling - create participant', function() {
           expect(processDi.planeElement).not.to.include(childDi);
         });
       }));
+
+    });
+
+    describe('moving process children with a link association output', function() {
+
+      var processDiagramXML = require('./CreateParticipant.link-association-output.bpmn');
+
+      beforeEach(bootstrapModeler(processDiagramXML, { modules: testModules }));
+
+      it('should move the link association output with the process', inject(
+        function(canvas, elementFactory, elementRegistry, modeling) {
+
+          // given
+          var process = canvas.getRootElement(),
+              linkAssociation = elementRegistry.get('LinkAssociation_1j8dum1'),
+              outputAssociation = elementRegistry.get('DataOutputAssociation_19yerc0'),
+              participant = elementFactory.createParticipantShape();
+
+          // when
+          modeling.createShape(participant, { x: 430, y: 330 }, process);
+
+          // then
+          expect(linkAssociation.parent).to.equal(participant);
+          expect(outputAssociation.parent).to.equal(participant);
+
+          return getBpmnJS().saveXML({ format: true });
+        }
+      ));
 
     });
 
